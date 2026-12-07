@@ -1,5 +1,7 @@
 # Box Office — TryHackMe CTF Walkthrough
 
+![Initial ExifTool Metadata Analysis](Screenshots/box-office1.png)
+
 | Challenge Metadata | Details |
 | :--- | :--- |
 | **Challenge Name** | Box Office |
@@ -66,7 +68,7 @@ exiftool challenge-1794812965658.mp4
 * **Duration / Track Duration:** `0:00:46`
 * **Resolution:** `1920x1080` (`avc1` compressor)
 
-![Initial ExifTool Metadata Analysis](Screenshots/box-office1.png)
+![Hex Dump and Strings Inspection](Screenshots/box-office2.png)
 
 ---
 
@@ -83,7 +85,7 @@ strings challenge-1794812965658.mp4
 * **Header Structure (`xxd | head`):** Shows a standard 32-byte `ftypisom` box (`0000 0020 6674 7970 6973 6f6d 0000 0200`) followed by compatible brands (`isomiso2avc1mp41`) and a `moov` / `mvhd` atom starting at offset `0x20`.
 * **Tail Structure (`xxd | tail`):** Ends cleanly at offset `009659c0` with high-entropy binary data.
 
-![Hex Dump and Strings Inspection](Screenshots/box-office2.png)
+![Hidden Poem and ELF Header Hex String](Screenshots/box-office3.png)
 
 Scrolling through the `strings` output reveals a hidden poem and a long hexadecimal string embedded right after a `?free` atom:
 
@@ -99,7 +101,8 @@ and the elf beneath wakes to greet you tonight.
 1. **"Strike the head from the reel, sixty-four runes overwrite"**: The first **64 bytes** (`0x40` bytes) of the MP4 file were overwritten to disguise an executable binary as a valid MP4 video.
 2. **"and the elf beneath wakes to greet you tonight"**: Stripping those first 64 bytes and prepending the provided 64-byte hex string (`7f454c46...`, which starts with the magic bytes `7f 45 4c 46` or `\x7fELF`) restores a hidden 64-bit Linux **ELF executable**.
 
-![Hidden Poem and ELF Header Hex String](Screenshots/box-office3.png)
+![Backup and Stripping First 64 Bytes with dd](Screenshots/box-office4.png)
+
 
 ---
 
@@ -116,7 +119,7 @@ file hidden.elf
 * **Bytes Copied:** `9853318 bytes (9.9 MB, 9.4 MiB) copied`
 * **Initial `file` Identification:** `hidden.elf: Adobe Photoshop Color swatch, version 0, 46123 colors; 1st HSB space (1), w 0, x 0x100, y 0, z 0; 2nd RGB space (0), w 0, x 0, y 0x1, z 0` — it is currently misidentified because it is still missing its 64-byte ELF header.
 
-![Backup and Stripping First 64 Bytes with dd](Screenshots/box-office4.png)
+![Converting Hex String to 64-Byte Binary Header](Screenshots/box-office5.png)
 
 ---
 
@@ -131,7 +134,7 @@ wc -c header.bin
 **Key Findings:**
 * **Byte Count (`wc -c header.bin`):** `64 header.bin` (confirms the exact 64-byte header size required by the ELF64 specification).
 
-![Converting Hex String to 64-Byte Binary Header](Screenshots/box-office5.png)
+![Verifying Reconstructed ELF Header with readelf](Screenshots/box-office6.png)
 
 ---
 
@@ -157,7 +160,7 @@ ls -lh original.mp4 recovered.elf
 * **Size of This Header:** `64 (bytes)`
 * **File Size Comparison (`ls -lh`):** Both `original.mp4` and `recovered.elf` are `9.4M`.
 
-![Verifying Reconstructed ELF Header with readelf](Screenshots/box-office6.png)
+![Granting Execute Permissions and Launching the Game](Screenshots/box-office7.png)
 
 ---
 
@@ -173,7 +176,7 @@ chmod +x recovered.elf
 * Running `./recovered.elf` initially returns `zsh: permission denied: ./recovered.elf` until execute permissions (`+x`) are applied.
 * Once executed, the binary clears the terminal and launches an interactive ASCII puzzle game titled **RANSOMMIT**.
 
-![Granting Execute Permissions and Launching the Game](Screenshots/box-office7.png)
+![Ransommit Terminal Puzzle Interface](Screenshots/box-office8.png)
 
 ---
 
@@ -194,4 +197,3 @@ See you in the next challenge. Or not...
 * **Controls:** Use the **Arrow keys** or **`W A S D`** to move the `@` player icon and push the crates (`A`, `B`, `C`, `D`) onto the letter tiles (`u`/`z` to undo a move, `r` to reset the board, `q` to quit).
 * **Winning Condition:** Arrange the four crates onto the letter tiles so that their positions ascend alphabetically from left to right, revealing the 8-character flag in the `ABC-DEFGH` format to submit on TryHackMe.
 
-![Ransommit Terminal Puzzle Interface](Screenshots/box-office8.png)
