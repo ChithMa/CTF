@@ -68,7 +68,7 @@ This confirms that the provided file is a video.
 
 **Screenshot 2 – ExifTool metadata**
 
-![Screenshot 2](box-office2.png)
+![Screenshot 2](Screenshots/box-office2.png)
 
 ## 4. Inspect the File Contents
 
@@ -96,7 +96,7 @@ Among the readable strings, the challenge message and the following hexadecimal 
 
 **Screenshot 3 – Hexadecimal inspection and hidden message**
 
-![Screenshot 3](box-office3.png)
+![Screenshot 3](Screenshots/box-office3.png)
 
 ## 5. Identify the ELF Header
 
@@ -137,7 +137,7 @@ original.mp4
 
 **Screenshot 4 – Original video and backup**
 
-![Screenshot 4](box-office4.png)
+![Screenshot 4](Screenshots/box-office4.png)
 
 ## 7. Extract the Data After the First 64 Bytes
 
@@ -169,7 +169,7 @@ This indicates that the ELF header must be reconstructed separately.
 
 **Screenshot 5 – Extracting the data**
 
-![Screenshot 5](box-office5.png)
+![Screenshot 5](Screenshots/box-office5.png)
 
 ## 8. Reconstruct the 64-Byte ELF Header
 
@@ -199,7 +199,7 @@ This confirms that the reconstructed header is exactly 64 bytes.
 
 **Screenshot 6 – Reconstructed ELF header**
 
-![Screenshot 6](box-office6.png)
+![Screenshot 6](Screenshots/box-office6.png)
 
 ## 9. Combine the ELF Header and Extracted Data
 
@@ -221,7 +221,7 @@ ls -lh recovered.elf
 
 **Screenshot 7 – Combining the header and extracted data**
 
-![Screenshot 7](box-office7.png)
+![Screenshot 7](Screenshots/box-office7.png)
 
 ## 10. Verify the Recovered ELF File
 
@@ -261,7 +261,7 @@ The executable has no section header table. This is unusual but does not automat
 
 **Screenshot 8 – Recovered ELF verification**
 
-![Screenshot 8](box-office8.png)
+![Screenshot 8](Screenshots/box-office8.png)
 
 ## 11. Further Analysis
 
