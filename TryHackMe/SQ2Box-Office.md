@@ -195,5 +195,5 @@ See you in the next challenge. Or not...
 
 **Key Findings:**
 * **Controls:** Use the **Arrow keys** or **`W A S D`** to move the `@` player icon and push the crates (`A`, `B`, `C`, `D`) onto the letter tiles (`u`/`z` to undo a move, `r` to reset the board, `q` to quit).
-* **Winning Condition:** Arrange the four crates onto the letter tiles so that their positions ascend alphabetically from left to right, revealing the 8-character flag in the `ABC-DEFGH` format to submit on TryHackMe.
+
 
