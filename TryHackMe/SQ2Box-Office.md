@@ -14,7 +14,7 @@
 
 ## Challenge Overview & Story
 
-### ❄️ Word Travels Fast
+###  Word Travels Fast
 By morning, the whole diner knew. Somebody had finally beaten the game, and the name on the relay was exactly the one Sheriff Hashley had always muttered about.
 
 Then the TV over the counter cut out mid-forecast. Static, then a grin nobody in Cypher Creek needed introducing. The Bandit Yeti, broadcasting from the top of Mt. Ransommit, had a message for the five of you:
@@ -34,7 +34,7 @@ Hashley had already pulled a copy off the diner's feed. She slid it across the c
 
 Whatever he's hiding, it's in that tape. Find it, and you're another 100m up the mountain.
 
-### 🎯 Objective & Rules of Engagement
+###  Objective & Rules of Engagement
 * **Objective:**
   * The Yeti swears his message holds the key to the climb. Find it.
   * Recover his code and submit it below to earn your provision.
